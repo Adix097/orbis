@@ -5,6 +5,8 @@ add_executable(orbis_tests
     test_result.cpp
     test_byte_writer.cpp
     test_byte_reader.cpp
+    test_node_id.cpp
+    test_packet.cpp
 )
 
 target_link_libraries(orbis_tests PRIVATE
