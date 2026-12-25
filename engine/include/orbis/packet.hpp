@@ -27,7 +27,7 @@ namespace orbis {
         std::uint8_t version = kPacketVersion;
         NodeId source{0};
         NodeId destination{0};
-        std::vector<std::uint8_t> payload;
+        std::vector<std::uint8_t> payload{};
 
         bool operator==(const Packet&) const = default;
     };
