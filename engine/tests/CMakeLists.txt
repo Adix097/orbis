@@ -7,6 +7,7 @@ add_executable(orbis_tests
     test_byte_reader.cpp
     test_node_id.cpp
     test_packet.cpp
+    test_packet_codec.cpp
 )
 
 target_link_libraries(orbis_tests PRIVATE
