@@ -24,3 +24,27 @@ TEST_CASE("encode produces the exact wire bytes", "[codec]") {
         }
     );
 }
+
+TEST_CASE("encode rejects an unknown version", "[codec]") {
+    const orbis::Packet packet{.version = 2};
+
+    const auto result = orbis::encode(packet);
+
+    REQUIRE_FALSE(result.ok());
+    REQUIRE(result.error() == orbis::Error::UnsupportedVersion);
+}
+
+TEST_CASE("encode enforces the payload limit", "[codec]") {
+    orbis::Packet packet;
+
+    // the largest payload still fits
+    packet.payload.resize(orbis::kMaxPayloadSize);
+    REQUIRE(orbis::encode(packet).ok());
+
+    // one more byte does not
+    packet.payload.push_back(0);
+    const auto result = orbis::encode(packet);
+
+    REQUIRE_FALSE(result.ok());
+    REQUIRE(result.error() == orbis::Error::PayloadTooLarge);
+}
