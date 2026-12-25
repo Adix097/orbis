@@ -31,3 +31,8 @@ TEST_CASE("Result value can be modified in place", "[result]") {
 TEST_CASE("Errors have readable descriptions", "[result]") {
     REQUIRE(orbis::to_string(orbis::Error::UnexpectedEnd) == "unexpected end of input");
 }
+
+TEST_CASE("Codec errors have readable descriptions", "[error]") {
+    REQUIRE(orbis::to_string(orbis::Error::PayloadTooLarge) == "payload too large");
+    REQUIRE(orbis::to_string(orbis::Error::UnsupportedVersion) == "unsupported version");
+}
