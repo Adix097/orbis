@@ -1,5 +1,6 @@
 add_library(orbis_core STATIC
     src/version.cpp
+    src/packet_codec.cpp
 )
 
 target_include_directories(orbis_core PUBLIC

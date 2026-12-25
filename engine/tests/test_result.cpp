@@ -30,4 +30,7 @@ TEST_CASE("Result value can be modified in place", "[result]") {
 
 TEST_CASE("Errors have readable descriptions", "[result]") {
     REQUIRE(orbis::to_string(orbis::Error::UnexpectedEnd) == "unexpected end of input");
+    REQUIRE(orbis::to_string(orbis::Error::PayloadTooLarge) == "payload too large");
+    REQUIRE(orbis::to_string(orbis::Error::UnsupportedVersion) == "unsupported version");
+    REQUIRE(orbis::to_string(orbis::Error::TrailingBytes) == "trailing bytes after packet");
 }
